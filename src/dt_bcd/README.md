@@ -15,6 +15,7 @@ Design and experiment plan: see the team's proposal doc.
 | `executor` | Day 1 checker, real node Days 2-4 | flies the path through MAVROS, inserts detours |
 | `target_map` | Day 1 checker, real node Days 2-3 | merges geotagged detections, confirmed / candidate / ignored |
 | `metrics` | placeholder, Day 5 | metrics from a bag + ground-truth CSV |
+| `extra/geotagger.py` | Day 1, standalone script | YOLO boxes + drone pose -> `/yolo/targets` |
 
 ## Topic contract (frozen on Day 1)
 
@@ -30,6 +31,21 @@ Design and experiment plan: see the team's proposal doc.
 
 All parameters live in `config/params.yaml`. Every node is started with
 `--ros-args --params-file $(ros2 pkg prefix dt_bcd)/share/dt_bcd/config/params.yaml`.
+
+## Build and run
+
+```bash
+cd ~/UAV_SWARM
+colcon build --packages-select dt_bcd
+source install/setup.bash
+
+# Make a 60 m map with one box obstacle
+ros2 run dt_bcd make_map --size 60 --res 0.2 --out ~/dt_maps/test_obstacle --box -5 5 -10 10
+
+# Plan the coverage path (needs /map from nav2 map_server)
+ros2 run dt_bcd bcd_planner --ros-args --params-file \
+  $(ros2 pkg prefix dt_bcd)/share/dt_bcd/config/params.yaml
+```
 
 ## Why a new BCD planner?
 

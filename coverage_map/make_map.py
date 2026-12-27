@@ -1,5 +1,10 @@
+from pathlib import Path
+
 from PIL import Image
 import numpy as np
+
+# The map files are written next to this script
+OUT_DIR = Path(__file__).resolve().parent
 
 # Map size in meters and resolution
 width_m, height_m = 40.0, 40.0
@@ -20,7 +25,7 @@ grid[:, -1] = 0
 # PGM is stored top-row-first but map_server treats row 0 of the image as the TOP
 # of the map (max y); that's handled by 'negate' + origin, no need to flip manually
 img = Image.fromarray(grid, mode='L')
-img.save('/home/claude/coverage_map/coverage_area.pgm')
+img.save(OUT_DIR / 'coverage_area.pgm')
 
 yaml_content = f"""image: coverage_area.pgm
 resolution: {resolution}
@@ -29,7 +34,7 @@ negate: 0
 occupied_thresh: 0.65
 free_thresh: 0.196
 """
-with open('/home/claude/coverage_map/coverage_area.yaml', 'w') as f:
+with open(OUT_DIR / 'coverage_area.yaml', 'w') as f:
     f.write(yaml_content)
 
 print(f"Map: {w_px}x{h_px} px, {resolution} m/px, origin centered at home")

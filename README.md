@@ -48,6 +48,17 @@ UAV_SWARM/
 │   │   │   ├── bcd_coverage_node.py
 │   │   │   ├── bcd_geometric_planner.py
 │   │   │   └── coverage_planner_node.py 
+│   │
+│   └── dt_bcd/                 # Detection-Triggered BCD (side project, separate from the FYP)
+│       ├── dt_bcd/
+│       │   ├── bcd_core.py         # Cell decomposition + coverage path
+│       │   ├── bcd_planner.py      # ROS 2 planner node
+│       │   └── make_map.py         # Maps with box obstacles
+│       ├── config/params.yaml
+│       ├── extra/geotagger.py
+│       └── README.md
+│
+├── coverage_map/               # Coverage area map, waypoints and flown path
 │
 ├── uav week1/                  # Computer Vision & YOLO fundamentals
 │   ├── Week1_opencv_numpy/

@@ -4,7 +4,7 @@ executor.py  (Day 1 version: a CHECKER, it does not fly yet)
 -----------------------------------------------------------
 Day 1 job: prove that the BCD planner now sends a cell id for every waypoint.
 It subscribes to:
-  /coverage_path        nav_msgs/Path               (from bcd_coverage_node)
+  /coverage_path        nav_msgs/Path               (from bcd_planner)
   /coverage_path_cells  std_msgs/Int32MultiArray    (NEW: one cell id per waypoint)
 and prints how many waypoints belong to each cell.
 
