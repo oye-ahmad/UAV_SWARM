@@ -260,6 +260,10 @@ Mission Aborted
 
 YOLO now runs on the decentralised ROS 2 swarm. Each drone searches its part of the area, runs YOLOv8 on its own camera, and places every vehicle it finds on the map with GPS coordinates. Tested on the university PC on 28 December 2026.
 
+![Three drones searching at the same time, each with its own YOLO](docs/three_drones_flight.gif)
+
+*Camera views of the three drones during the test flight on 28 December 2026, at 4× speed. Green boxes are YOLO detections.*
+
 **Repository with the code, run steps and full results:** [ROS_UAV_Detection](https://github.com/Muhammad-AHMAD07/ROS_UAV_Detection)
 
 **What was done**
@@ -277,6 +281,10 @@ YOLO now runs on the decentralised ROS 2 swarm. Each drone searches its part of 
 |---|---|---|---|---|
 | One Iris | 12 of 12 | 0 | 33 of 33 cells | 0.47 m |
 | Three Irises | 11 of 12 | 0 | 33 of 33 cells | 0.46 m |
+
+![YOLO detecting a car from the flying Iris](docs/one_drone_uni_pc.png)
+
+*A photo from the one-drone flight. YOLO places the red car at (24, 34) m on the map. It really stands at (25, 34) m.*
 
 **What we learned**
 
