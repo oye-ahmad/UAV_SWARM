@@ -256,6 +256,36 @@ Mission Aborted
 <img width="1279" height="1048" alt="planned_vs_actual" src="https://github.com/user-attachments/assets/05e8e63b-ec7f-4d04-91f5-ed4f90211372" />
 
 
+## 🎯 YOLO Detection on the Drone Swarm in Gazebo (December 2026)
+
+YOLO now runs on the decentralised ROS 2 swarm. Each drone searches its part of the area, runs YOLOv8 on its own camera, and places every vehicle it finds on the map with GPS coordinates. Tested on the university PC on 28 December 2026.
+
+**Repository with the code, run steps and full results:** [ROS_UAV_Detection](https://github.com/Muhammad-AHMAD07/ROS_UAV_Detection)
+
+**What was done**
+
+- **Gazebo Test World** — Iris drones with a downward camera, and 12 parked vehicles at known positions in a 120 × 80 m area ✅
+- **YOLO on every Drone** — A separate ROS 2 detector node per drone, using our YOLOv8s model trained on VisDrone ✅
+- **Geotagging** — From a box in the photo to a map and GPS position, using the drone's position and tilt at the moment of the photo ✅
+- **Shared Target List** — The drones share their detections, and repeated sightings of one vehicle become one target ✅
+- **Single Drone Test** — One Iris searched the whole area and landed by itself ✅
+- **Three Drone Test** — Three Irises shared out the area without a central controller, kept their distance, and landed by themselves ✅
+
+**Results (simulation, one flight each)**
+
+| Flight | Vehicles found | False alarms | Area covered | Mean position error |
+|---|---|---|---|---|
+| One Iris | 12 of 12 | 0 | 33 of 33 cells | 0.47 m |
+| Three Irises | 11 of 12 | 0 | 33 of 33 cells | 0.46 m |
+
+**What we learned**
+
+- The three-drone flight missed the bus. YOLO saw it, but mostly cut off at the edge of the photo, and it processed only one photo every 2 seconds.
+- Finding vehicles works well, but naming them needs more training: both pickups were called `car`, and the bus `van`.
+
+**Stack:** ROS 2 Humble, MAVROS, ArduPilot SITL, Gazebo Harmonic, Ultralytics YOLOv8
+
+
 ## 👥 Team
 
 - **Ahmad** [](https://github.com/oye-ahmad)  
